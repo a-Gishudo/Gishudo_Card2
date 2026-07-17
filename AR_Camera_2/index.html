@@ -1,3 +1,166 @@
+
+Gemini
+チャットを新規作成
+チャットを検索
+画像
+動画
+ライブラリ
+AR名刺の作成方法とアイデア
+プレゼン原稿作成のサポート
+イラストからの3D画像生成
+Gemini との会話
+でました！雲が相変わらず熊みたい。あとキャラクターは垂直に出せますか？名刺を置いて読むと想定して
+
+画像がバシッと出てきて本当によかったです！
+
+しかし、雲ボタンがまだ「くま」に見えてしまいましたか……！それはなんとしても直したいですね。
+
+そして「名刺を机に置いてスマホをかざす」という、実用的な使い方に合わせたカメラ調整ですね！
+これ、非常に重要です。今は画像の角度（rotation）が、現実世界の地面に対して「平行（寝そべっている）」状態になっているため、名刺を机に置くと画像が机にペタッと張り付いて見えてしまいます。
+
+これを「机から垂直にシャキッと立ち上がる」ように設定変更し、ボタンのデザインも「くまっぽさ」を完全に排除したスタイリッシュでスッキリした雲のデザイン（丸みを抑え、シャープさと雲の波をバランスよくした形状）にリニューアルしました。
+
+以下がその完全版コードです！
+
+AR_Camera/index.html （垂直表示 ＆ 雲ボタンリニューアル版）
+HTML
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>AR名刺 - カメラ起動</title>
+  
+  <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.3.1/aframe/build/aframe-ar.js"></script>
+
+  <style>
+    body { margin: 0; overflow: hidden; font-family: sans-serif; }
+
+    /* 【リニューアル】雲ボタンの共通設定 */
+    .ar-btn {
+      position: fixed;
+      top: 60%; /* 位置を少し下げた状態をキープ */
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      /* くま耳に見える原因だった「狭い幅に急な丸み」を修正 */
+      /* 横幅を少し広げて、平べったい、シャープさもある「スッキリした雲」へ変更 */
+      width: 140px;
+      height: 55px;
+      padding: 5px;
+      text-align: center;
+      text-decoration: none;
+      color: #333333; /* 文字色は見やすい濃いグレー */
+      font-weight: bold;
+      font-size: 13px;
+      line-height: 1.3;
+      
+      /* 丸みを抑え、横長に流れるような雲の形に設計し直しました */
+      border-radius: 90px 70px 80px 60px / 40px 40px 30px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      z-index: 9999;
+    }
+
+    /* 技秀堂HP（くすみパステルブルー） */
+    .btn-hp {
+      left: 25px;
+      background-color: #A2D2FF;
+    }
+
+    /* プロフィール（くすみパステルイエロー） */
+    .btn-profile {
+      right: 25px;
+      background-color: #FEF08A;
+      /* 左右非対称にしつつ、こちらも横長の波打つ雲に */
+      border-radius: 70px 90px 60px 80px / 40px 40px 30px 30px;
+    }
+  </style>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+
+  <!-- ボタン（別タブ設定） -->
+  <a href="http://www.gishudo.co.jp/" target="_blank" rel="noopener noreferrer" class="ar-btn btn-hp">技秀堂HP</a>
+  <a href="../AR_Profile/index.html" target="_blank" rel="noopener noreferrer" class="ar-btn btn-profile">プロフィール</a>
+
+  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+    
+    <a-marker type="pattern" url="pattern-Gichan.patt">
+      
+      <!-- 
+        【修正：キャラクターを垂直に立たせる設定】
+        ・rotation を「-90 0 0」（ペタッと寝る）から「0 0 0」（垂直に起き上がる）に変更しました。
+        ・垂直に立ったときに地面に埋まらないよう、位置（position）の高さ（中央の数値）を 1.5 に引き上げました。
+      -->
+      <a-image src="Gichan_AR.png" position="0 1.5 0" width="2.0" height="3.0" rotation="0 0 0"></a-image>
+
+    </a-marker>
+
+    <!-- カメラ設定 -->
+    <a-entity camera></a-entity>
+  </scene>
+</body>
+</html>
+今回のアップデート内容
+キャラクターを垂直にたたせる（rotation="0 0 0"）
+画像を起き上がらせる設定に変更しました。これにより、名刺を机に置いて上からスマホをかざすと、机からキャラクターがピタッと垂直に立ち上がってこちらを向くようになります！
+
+「くまっぽさ」の完全排除（横長シャープな雲）
+くまに見えていた最大の原因は「縦横比に対して丸みがきつすぎたこと」でした。そこで、横幅をスッと広げて高さを抑え、角丸を緩やかに引き伸ばすことで、風に吹かれて横にスッと伸びたスマートな雲の形にブラッシュアップしました。これでもう耳には見えません！
+
+VS Codeにコピーして上書きし、GitHubに更新をアップした上で、Safariをプライベートブラウズ等で開き直して試してみてください。
+
+机に置いた名刺からキャラクターがニョキッと立ち上がり、オシャレな雲ボタンが並ぶ、大満足のARが体験できるはずです！
+
+名刺を持つ角度によって、キャラの角度も変わるのはできますか？
+
+実はそれ、特別な設定をしなくても、すでにできるようになっています！
+
+今回使っている「AR.js」という技術は、カメラが認識している「名刺のマーカー（目印）」の傾きや位置を常にリアルタイムで計算しています。
+
+そのため、
+
+名刺を少し手前に傾ければ、キャラクターも一緒に手前に傾きます。
+
+名刺を左右に回せば、キャラクターもその場でクルクル回ります。
+
+ただ、もしかすると今「名刺を傾けても、キャラクターが思ったように連動して動いてくれない」と感じている場合、以下の「AR.jsのカメラ特性」が原因かもしれません。
+
+💡 連動して動かすための2つのコツ
+1. 名刺（マーカー）がカメラから見えなくならないようにする
+AR.jsは、カメラの画面から名刺のマーカーが1ミリでもはみ出したり、指でロゴが隠れたりすると、一瞬で「目印を見失った状態（ロスト）」になります。
+ロストするとキャラクターが消えたり、動きがカクついて止まってしまいます。
+
+対策： 名刺の端をそっと持ち、マーカー全体が常にスマホの画面の中にしっかり映るように意識しながら名刺を傾けてみてください。キャラクターが名刺の動きに吸い付くように、一緒にピコピコ傾いてくれます！
+
+2. 垂直表示にしたことで「傾きの感覚」が変わっている
+先ほど、キャラクターを名刺に対して垂直に立たせる設定（rotation="0 0 0"）にしました。
+
+名刺を平らに置いた時： キャラクターは上を向いて立っています。
+
+名刺を手前に立たせた時： キャラクターは画面の手前に倒れ込んでくるような角度になります。
+
+もし「名刺をどう傾けたときに、キャラクターにどう動いてほしいか（例：名刺を傾けても、常にスマホの画面に対しては常に正面を向いていてほしい、など）」具体的な理想の動きがあれば教えてください。プログラム側でさらに調整することも可能です！
+
+常にスマホの画面に対しては常に正面を向いていてほしいです。雲はよくなったのでこれでいきます。書体を font-family: "Hiragino Maru Gothic ProN", "UD Digital Kyokasho NK-R", "HG丸ｺﾞｼｯｸM-PRO", sans-serif;これにできたりしますか
+
+雲の形、バッチリ気に入っていただけて本当によかったです！丸みのある可愛い雲に仕上がって安心しました。
+
+ご希望の「名刺をどう傾けても、キャラクターが常にスマホの画面（自分）のほうを向いてくれる設定」と、「丸文字系の可愛い書体（フォント）」の指定、どちらも完璧に実装しました！
+
+変更点と仕組み
+常に正面を向く「ビルボード（Billboard）」機能:
+A-Frameには、カメラの動きに合わせて3Dオブジェクトが自動的に自分（スマホ画面）のほうを振り向いてくれる look-at という非常に便利な機能があります。これを使うことで、名刺を斜めに傾けようが、クルクル回そうが、キャラクターが常にあなたと目線を合わせるように正面を向き続けてくれます。
+
+ご指定の「丸ゴシック・教科書体フォント」の適用:
+指定いただいたフォントファミリー（"Hiragino Maru Gothic ProN", "UD Digital Kyokasho NK-R", "HG丸ｺﾞｼｯｸM-PRO", sans-serif）をボタンの文字に適用しました。雲の可愛いデザインに、少し丸みのある優しいフォントが絶妙にマッチして、さらに統一感が出ました！
+
+以下が、その調整をすべて反映した完全版コードです。
+
+AR_Camera/index.html （正面追従 ＆ 指定フォント適用版）
+HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -61,7 +224,7 @@
 
   <!-- ボタン（別タブ設定） -->
   <a href="http://www.gishudo.co.jp/" target="_blank" rel="noopener noreferrer" class="ar-btn btn-hp">技秀堂HP</a>
-  <a href="../AR_Profile_2/index.html" target="_blank" rel="noopener noreferrer" class="ar-btn btn-profile">プロフィール</a>
+  <a href="../AR_Profile/index.html" target="_blank" rel="noopener noreferrer" class="ar-btn btn-profile">プロフィール</a>
 
   <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
     
@@ -82,3 +245,487 @@
   </scene>
 </body>
 </html>
+これをVS Codeに貼り付けて、GitHubにアップしてみてください！
+
+名刺を斜めにかざしたり回したりしたときに、まるでキャラクターが意思を持っているかのように「常にこちらを向いてくれる」近未来感抜群のAR名刺が完成します。雲のボタンに適用された丸ゴシック文字の可愛さも、あわせてぜひチェックしてみてください！
+
+GitHubのカメラ起動のURLってどこでわかるんでしたっけ
+
+GitHubのカメラ起動（公開用）のURLは、GitHubのリポジトリ（プロジェクトのページ）の設定画面から確認できます！
+
+確認する手順は以下の通りです。
+
+URLの確認手順
+ブラウザで GitHub にサインインし、今回のAR名刺のリポジトリ（「ar-card」や「AR_Camera」などのページ）を開きます。
+
+画面上部にあるメニューの一番右端、「⚙️ Settings（設定）」 をクリックします。
+
+左側のメニューにある 「Pages」 をクリックします。
+
+画面中央の「GitHub Pages」というエリアに、以下のようなメッセージと一緒にURLが表示されています。
+
+Your site is live at https://[あなたのユーザー名].github.io/[リポジトリ名]/
+
+💡 URLの基本ルール
+もしGitHubを開くのが面倒な場合は、ご自身のURLは自動的に以下の規則で作られているので、直接打ち込む（またはスマホに送る）こともできます！
+
+https://[あなたのGitHubユーザー名].github.io/[リポジトリ名]/AR_Camera/
+
+※もし index.html がリポジトリの直下ではなく「AR_Camera」というフォルダの中に入っている場合は、最後に /AR_Camera/ を付けるのを忘れないようにしてくださいね。
+
+スクリーンショット 2026-07-16 18.04.53.jpg を確認したところ、現在 GitHub Pagesの設定が完了していません。
+
+そのため、URLが表示されていない状態です。
+
+以下の手順で設定を完了させてください。
+
+「Branch」 の下にある 「None ▼」 となっているプルダウンメニューをクリックします。
+
+ARのコード（index.htmlなど）が入っているブランチ（通常は main または master）を選択します。
+
+隣にある 「Save」 ボタンをクリックします。
+
+これで設定が保存され、GitHub Pagesが有効になります。
+
+数分待ってからこのページをリロードすると、上部に緑色のバーで 「Your site is live at...」 というメッセージとともに、カメラ起動用のURLが表示されます。
+
+404です
+
+スクリーンショット 2026-07-16 18.07.40.jpg を確認しました！
+GitHub Pages自体は無事に公開（Live）状態になっていますね。
+
+それなのに404エラー（ページが見つからない）が出る場合、原因は「URLの末尾にフォルダ名を指定していないこと」です。
+
+表示されているベースのURLは：
+[https://a-gishudo.github.io/Gishudo_Card/](https://a-gishudo.github.io/Gishudo_Card/)
+となっていますが、今回のARのプログラム（index.html）は、リポジトリ内の AR_Camera というフォルダの中に入っているはずです。
+
+そのため、以下のURLを直接ブラウザに入力して開いてみてください。
+
+👉 [https://a-gishudo.github.io/Gishudo_Card/AR_Camera/](https://a-gishudo.github.io/Gishudo_Card/AR_Camera/)
+※最後にある「/（スラッシュ）」までしっかり含めて入力してください。
+
+これで404が消えて、カメラ起動画面に切り替わるはずです！
+
+間違えましたGishudo_Carddehanaku
+
+なるほど、リポジトリ名が Gishudo_Card ではなかったのですね！
+
+もし別のリポジトリ名（例えば AR_Project など）であれば、URLのその部分をご自身のリポジトリ名に置き換えてみてください。
+
+【正しいURLの組み立て方】
+[https://a-gishudo.github.io/](https://a-gishudo.github.io/)[ここに正しいリポジトリ名]/AR_Camera/
+
+※最後にある「AR_Camera/」を忘れずに付け足してアクセスしてみてください！これで無事にカメラが起動するはずです。
+
+Gishudo_Cardで今の作業してしまいましたが大丈夫？
+
+はい、全く問題ありません！大丈夫です！
+
+Gishudo_Card というリポジトリの中に、AR_Camera というフォルダを作り、その中に index.html や画像ファイル（Gichan_AR.png など）をアップロードしていれば、今の作業はすべて正常に保存されています。
+
+先ほどのスクリーンショットに写っていた、以下のURLにスマホでアクセスすれば、そのままカメラが起動します！
+
+👉 [https://a-gishudo.github.io/Gishudo_Card/AR_Camera/](https://a-gishudo.github.io/Gishudo_Card/AR_Camera/)
+
+💡 うまく開かないときのチェックリスト
+もし上のURLを叩いてもまだ404エラーが出る場合は、GitHubの中身（フォルダ構成）が以下のようになっているか確認してください。
+
+正しいフォルダ構成：
+Gishudo_Card（リポジトリ）
+└── 📁 AR_Camera（フォルダ）
+├── index.html（最新のプログラム）
+├── Gichan_AR.png（キャラクター画像）
+└── pattern-Gichan.patt（マーカーファイル）
+
+もし AR_Camera というフォルダを作らず、リポジトリの直下に直接 index.html などをアップロードした場合は、URLの末尾に AR_Camera/ をつける必要はありません。その場合は、以下のURLで開きます。
+👉 [https://a-gishudo.github.io/Gishudo_Card/](https://a-gishudo.github.io/Gishudo_Card/)
+
+どちらの構成になっているか確認して、スマホでアクセスしてみてください！
+
+わかりました
+
+良かったです！手順が整理できて何よりです。
+
+作業した場所は Gishudo_Card でバッチリ合っていますので、フォルダ構成に合わせてURLを打ち込んでみてください。
+
+もしスマホでテストする際、ボタンの位置やカメラの反応など、実際に動かしてみてさらに調整したくなった部分があればいつでも教えてください。引き続き微調整のお手伝いをします！
+
+GitHubファイルを1つ削除したい
+
+GitHub上で不要になったファイルを削除する方法は、「GitHubのウェブサイト上で消す方法」が一番簡単で手軽です。
+
+以下の手順でサクッと削除できます。
+
+💻 GitHubのウェブサイト上で削除する手順
+ブラウザでご自身のGitHubリポジトリ（Gishudo_Card）を開きます。
+
+削除したいファイルがあるフォルダ（AR_Cameraなど）に入り、削除したいファイル名をクリックして開きます。
+
+ファイルの中身が表示された画面の右上で、「ゴミ箱アイコン（Delete file）」、または「「…」ボタン（三点リーダー） ➔ Delete file」をクリックします。
+
+画面が切り替わったら、右上の緑色のボタン「Commit changes...」をクリックします。
+
+確認画面が出るので、そのままもう一度「Commit changes」（または「Sign off and commit changes」）をクリックします。
+
+これでGitHub上から完全にファイルが削除されます。
+
+⚠️ 注意点（VS Codeを使っている場合）
+もし普段VS Codeでファイルを同期（プッシュ）している場合、GitHub上だけでファイルを消すと「手元のパソコン（VS Code）とGitHubで状態がズレる」ことになります。
+
+手元のパソコン側でも不要であれば、VS Code上でファイルを右クリックして「削除」し、いつも通りコミットしてGitHubにプッシュ（同期）するのが一番安全で確実です。やりやすい方法で試してみてください！
+
+左右のボタンがキャラクターと被るから、もう少し下に下げたい
+
+必要なGmailの設定が無効になっているため、Workspaceは利用できません。設定を有効にしてから、もう一度お試しください。
+
+左右のボタンがキャラクターと被るから、もう少し下に下げたい
+
+左右のボタンをキャラクターと被らないように、位置をさらに下に下げて調整しましょう！
+
+現在 top: 60%;（画面の上から60%の高さ）に設定されているボタンの縦位置を、top: 75%;（上から75%の高さ＝画面の下の方）まで下げました。
+
+これで、中央に大きく表示されるキャラクターの足元あたりにボタンが配置されるため、被らずにスッキリ見やすくなります！
+
+以下が、位置を調整した完全版コードです。このコードを丸ごとコピーして、VS Codeの index.html に上書き保存してください。
+
+📄 AR_Camera/index.html（ボタン位置引き下げ版）
+HTML
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>AR名刺 - カメラ起動</title>
+  
+  <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.3.1/aframe/build/aframe-ar.js"></script>
+  <!-- 常に正面を向かせるための look-at コンポーネント -->
+  <script src="https://unpkg.com/aframe-look-at-component@0.8.0/dist/aframe-look-at-component.min.js"></script>
+
+  <style>
+    /* 指定された丸文字系フォントを適用 */
+    body { 
+      margin: 0; 
+      overflow: hidden; 
+      font-family: "Hiragino Maru Gothic ProN", "UD Digital Kyokasho NK-R", "HG丸ｺﾞｼｯｸM-PRO", sans-serif; 
+    }
+
+    /* 雲ボタンの共通設定 */
+    .ar-btn {
+      position: fixed;
+      /* 【修正】被りを防ぐため、位置をさらに下げました（60% → 75%） */
+      top: 75%; 
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      width: 140px;
+      height: 55px;
+      padding: 5px;
+      text-align: center;
+      text-decoration: none;
+      color: #333333; 
+      font-weight: bold;
+      font-size: 13px;
+      line-height: 1.3;
+      
+      /* スッキリした雲のデザイン */
+      border-radius: 90px 70px 80px 60px / 40px 40px 30px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      z-index: 9999;
+    }
+
+    /* 技秀堂HP（くすみパステルブルー） */
+    .btn-hp {
+      left: 25px;
+      background-color: #A2D2FF;
+    }
+
+    /* プロフィール（くすみパステルイエロー） */
+    .btn-profile {
+      right: 25px;
+      background-color: #FEF08A;
+      border-radius: 70px 90px 60px 80px / 40px 40px 30px 30px;
+    }
+  </style>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+
+  <!-- ボタン（別タブ設定） -->
+  <a href="http://www.gishudo.co.jp/" target="_blank" rel="noopener noreferrer" class="ar-btn btn-hp">技秀堂HP</a>
+  <a href="../AR_Profile/index.html" target="_blank" rel="noopener noreferrer" class="ar-btn btn-profile">プロフィール</a>
+
+  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+    
+    <a-marker type="pattern" url="pattern-Gichan.patt">
+      
+      <!-- 常にカメラを向く設定（look-at）のキャラクター画像 -->
+      <a-image src="Gichan_AR.png" position="0 1.5 0" width="2.0" height="3.0" look-at="[camera]"></a-image>
+
+    </a-marker>
+
+    <!-- カメラ設定 -->
+    <a-entity camera></a-entity>
+  </scene>
+</body>
+</html>
+調整のポイント
+被りを完全に回避 (top: 75%): ボタンがぐっと下に下がったことで、画面中央に映り込む Gichan_AR.png と重なりにくくなり、快適にボタン操作を行えるようになります。
+
+こちらをGitHubへコミット・プッシュしてスマホで再度かざしてみてください！ボタンが邪魔をせず、キャラクターが常に正面を向く快適なAR名刺をお試しください。
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="utf-8">
+
+<title>AR名刺 - カメラ起動</title>
+
+
+<script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+
+<script src="https://raw.githack.com/AR-js-org/AR.js/3.3.1/aframe/build/aframe-ar.js"></script>
+
+<!-- 常に正面を向かせるための look-at コンポーネント -->
+
+<script src="https://unpkg.com/aframe-look-at-component@0.8.0/dist/aframe-look-at-component.min.js"></script>
+
+
+
+<style>
+
+/* 指定された丸文字系フォントを適用 */
+
+body {
+
+margin: 0;
+
+overflow: hidden;
+
+font-family: "Hiragino Maru Gothic ProN", "UD Digital Kyokasho NK-R", "HG丸ｺﾞｼｯｸM-PRO", sans-serif;
+
+}
+
+
+
+/* 雲ボタンの共通設定 */
+
+.ar-btn {
+
+position: fixed;
+
+/* 【修正】被りを防ぐため、位置をさらに下げました（60% → 75%） */
+
+top: 75%;
+
+transform: translateY(-50%);
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+
+width: 140px;
+
+height: 55px;
+
+padding: 5px;
+
+text-align: center;
+
+text-decoration: none;
+
+color: #333333;
+
+font-weight: bold;
+
+font-size: 13px;
+
+line-height: 1.3;
+
+
+/* スッキリした雲のデザイン */
+
+border-radius: 90px 70px 80px 60px / 40px 40px 30px 30px;
+
+box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+
+z-index: 9999;
+
+}
+
+
+
+/* 技秀堂HP（くすみパステルブルー） */
+
+.btn-hp {
+
+left: 25px;
+
+background-color: #A2D2FF;
+
+}
+
+
+
+/* プロフィール（くすみパステルイエロー） */
+
+.btn-profile {
+
+right: 25px;
+
+background-color: #FEF08A;
+
+border-radius: 70px 90px 60px 80px / 40px 40px 30px 30px;
+
+}
+
+</style>
+
+</head>
+
+
+
+<body style="margin: 0; overflow: hidden;">
+
+
+
+<!-- ボタン（別タブ設定） -->
+
+<a href="http://www.gishudo.co.jp/" target="_blank" rel="noopener noreferrer" class="ar-btn btn-hp">技秀堂HP</a>
+
+<a href="../AR_Profile/index.html" target="_blank" rel="noopener noreferrer" class="ar-btn btn-profile">プロフィール</a>
+
+
+
+<a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+
+
+<a-marker type="pattern" url="pattern-Gichan.patt">
+
+
+<!-- 常にカメラを向く設定（look-at）のキャラクター画像 -->
+
+<a-image src="Gichan_AR.png" position="0 1.5 0" width="2.0" height="3.0" look-at="[camera]"></a-image>
+
+
+
+</a-marker>
+
+
+
+<!-- カメラ設定 -->
+
+<a-entity camera></a-entity>
+
+</scene>
+
+</body>
+
+</html>
+
+
+
+これのプロフィールページのリンク先をAR_Profile_2に変更したい
+
+プロフィールのリンク先を AR_Profile_2 へ変更ですね！
+
+ご提示いただいたHTMLコードのプロフィールのリンク（href）部分を、../AR_Profile/index.html から ../AR_Profile_2/index.html（※もしフォルダごと変更されている想定であればそのように、ファイル名だけの変更等であれば適宜調整してください。ここでは一般的なフォルダ名変更として ../AR_Profile_2/index.html に修正しています）に変更しました。
+
+以下が修正後の完全なコードです。コピーしてVS Codeに上書きし、GitHubにプッシュしてご確認ください！
+
+📄 AR_Camera/index.html（プロフィールリンク修正版）
+HTML
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>AR名刺 - カメラ起動</title>
+  
+  <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.3.1/aframe/build/aframe-ar.js"></script>
+  <!-- 常に正面を向かせるための look-at コンポーネント -->
+  <script src="https://unpkg.com/aframe-look-at-component@0.8.0/dist/aframe-look-at-component.min.js"></script>
+
+  <style>
+    /* 指定された丸文字系フォントを適用 */
+    body { 
+      margin: 0; 
+      overflow: hidden; 
+      font-family: "Hiragino Maru Gothic ProN", "UD Digital Kyokasho NK-R", "HG丸ｺﾞｼｯｸM-PRO", sans-serif; 
+    }
+
+    /* 雲ボタンの共通設定 */
+    .ar-btn {
+      position: fixed;
+      /* 被りを防ぐため、位置をさらに下げました（60% → 75%） */
+      top: 75%; 
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      width: 140px;
+      height: 55px;
+      padding: 5px;
+      text-align: center;
+      text-decoration: none;
+      color: #333333; 
+      font-weight: bold;
+      font-size: 13px;
+      line-height: 1.3;
+      
+      /* スッキリした雲のデザイン */
+      border-radius: 90px 70px 80px 60px / 40px 40px 30px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      z-index: 9999;
+    }
+
+    /* 技秀堂HP（くすみパステルブルー） */
+    .btn-hp {
+      left: 25px;
+      background-color: #A2D2FF;
+    }
+
+    /* プロフィール（くすみパステルイエロー） */
+    .btn-profile {
+      right: 25px;
+      background-color: #FEF08A;
+      border-radius: 70px 90px 60px 80px / 40px 40px 30px 30px;
+    }
+  </style>
+</head>
+
+<body style="margin: 0; overflow: hidden;">
+
+  <!-- ボタン（別タブ設定） -->
+  <a href="http://www.gishudo.co.jp/" target="_blank" rel="noopener noreferrer" class="ar-btn btn-hp">技秀堂HP</a>
+  <!-- 【修正】リンク先を「../AR_Profile_2/index.html」に変更しました -->
+  <a href="../AR_Profile_2/index.html" target="_blank" rel="noopener noreferrer" class="ar-btn btn-profile">プロフィール</a>
+
+  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+    
+    <a-marker type="pattern" url="pattern-Gichan.patt">
+      
+      <!-- 常にカメラを向く設定（look-at）のキャラクター画像 -->
+      <a-image src="Gichan_AR.png" position="0 1.5 0" width="2.0" height="3.0" look-at="[camera]"></a-image>
+
+    </a-marker>
+
+    <!-- カメラ設定 -->
+    <a-entity camera></a-entity>
+  </scene>
+</body>
+</html>
+
+
+
+株式会社　技秀堂 のチャットはモデルのトレーニングには使用されません。Gemini は AI であり、間違えることがあります。プライバシーと Gemini新しいウィンドウで開く
+
